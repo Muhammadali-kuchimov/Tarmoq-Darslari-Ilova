@@ -15,7 +15,7 @@ Ilova ikki qismdan iborat:
 
 ## Doimiy imzo
 
-Kalitsiz yig'ilgan `-sinov.apk` faqat sinash uchun: har safar yangi imzo bilan chiqadi va eskisining ustiga o'rnatilmaydi. Tarqatishdan oldin kalit yarating (Java kerak):
+Kalitsiz yig'ilgan `-sinov.apk` faqat sinash uchun: u ochiq sinov kaliti bilan imzolanadi va alohida ilova bo'lib o'rnatiladi. O'quvchilarga tarqatmang. Tarqatishdan oldin kalit yarating (Java kerak):
 
     keytool -genkeypair -v -keystore kalit.jks -alias tarmoq -keyalg RSA -keysize 4096 -validity 10000
 

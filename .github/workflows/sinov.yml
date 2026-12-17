@@ -11,16 +11,16 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 21 }
       - run: npm ci && node tayyorla.mjs && npx cap sync android
-      - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
+      - run: cd android && export VERSIYA_RAQAMI=$GITHUB_RUN_NUMBER && chmod +x gradlew && ./gradlew assembleSinov
       - name: APK tarkibi
         run: |
-          B=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1); A=android/app/build/outputs/apk/debug/app-debug.apk
+          B=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1); A=android/app/build/outputs/apk/sinov/app-sinov.apk
           $B/aapt2 dump badging $A | grep -E "^package|[sS]dkVersion|testOnly|native-code|application-label:" | sed 's/^/APK /'
-          $B/aapt2 dump xmltree $A --file AndroidManifest.xml | grep -iE "testOnly|requiredSplit|sdkCodename" | sed 's/^/APK /' || true
+          $B/aapt2 dump xmltree $A --file AndroidManifest.xml | grep -iE "debuggable|testOnly|requiredSplit|sdkCodename" | sed 's/^/APK /' || true
           $B/apksigner verify --verbose $A | head -8 | sed 's/^/APK imzo: /'; $B/zipalign -c -P 16 4 $A && echo "APK tekislangan"
           unzip -l $A | grep -E "public/(index|simulyator)" | sed 's/^/APK /'
       - uses: actions/upload-artifact@v4
-        with: { name: apk, path: android/app/build/outputs/apk/debug/app-debug.apk }
+        with: { name: apk, path: android/app/build/outputs/apk/sinov/app-sinov.apk }
   telefon:
     needs: qurish
     runs-on: ubuntu-latest
@@ -39,4 +39,4 @@ jobs:
           target: ${{ matrix.t }}
           arch: x86_64
           disable-animations: true
-          script: bash sinov.sh app-debug.apk
+          script: bash sinov.sh app-sinov.apk

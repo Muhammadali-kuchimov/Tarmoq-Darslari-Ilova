@@ -23,6 +23,16 @@ android {
         }
     }
     signingConfigs {
+        // Ochiq sinov kaliti: faqat ".sinov" nusxasi uchun, haqiqiy ilovani u bilan imzolamang
+        sinov {
+            storeFile file("sinov.p12")
+            storePassword "sinov-ochiq"
+            keyAlias "sinov"
+            keyPassword "sinov-ochiq"
+            enableV1Signing true
+            enableV2Signing true
+            enableV3Signing true
+        }
         kalit {
             def f = System.getenv("KALIT_FAYLI")
             if (f) {
@@ -38,6 +48,14 @@ android {
             if (System.getenv("KALIT_FAYLI")) signingConfig signingConfigs.kalit
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+        sinov {
+            initWith release
+            minifyEnabled false
+            applicationIdSuffix ".sinov"
+            versionNameSuffix "-sinov"
+            signingConfig signingConfigs.sinov
+            matchingFallbacks = ['release']
         }
     }
 }
