@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Tarmoq darslari</string>
+    <string name="title_activity_main">Tarmoq darslari</string>
+    <string name="package_name">uz.tarmoqdarslari.app</string>
+    <string name="custom_url_scheme">uz.tarmoqdarslari.app</string>
+</resources>

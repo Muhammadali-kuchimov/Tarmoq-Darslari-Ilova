@@ -1,0 +1,66 @@
+<!DOCTYPE html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>SSH va administrator: hamma brendda | Tarmoq darslari</title><meta name="description" content="Shifrlangan masofaviy kirishni yoqadi va administrator hisobini yaratadi."><meta name="author" content="Kuchimov Muhammadi Uktam oʻgʻli"><meta name="theme-color" content="#1E3A8A"><link rel="apple-touch-icon" href="/static/ilova-apple.png"><link rel="icon" href="/static/belgi.svg" type="image/svg+xml"><link rel="preload" href="/static/f1.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/static/app.css"></head><body>
+<a class="skip" href="#asosiy">Asosiy qismga oʻtish</a><header class="top"><div class="bar"><button class="ib" id="menu" type="button" aria-label="Darslar roʻyxati" aria-haspopup="dialog"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a class="brand" href="/index.html" aria-label="Tarmoq darslari"><img src="/static/belgi.svg" width="36" height="36" alt=""><span>Tarmoq darslari</span></a><nav id="nav" aria-label="Asosiy menyu"><a href="__SAYT__/darslar">Darslar</a><a href="__SAYT__/darajalar">Darajalar</a><a href="__SAYT__/laboratoriya">Laboratoriya</a><a href="__SAYT__/testlar">Testlar</a><a href="__SAYT__/video">Video</a><a href="__SAYT__/lugat">Lugʻat</a><a href="__SAYT__/vositalar">Vositalar</a></nav><div class="act"><a class="ib" href="__SAYT__/qidiruv" aria-label="Qidiruv"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5"/></svg></a><button class="ib" id="theme" type="button" aria-label="Yorugʻ yoki qorongʻi koʻrinish"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1 1M18 18l1 1M5 19l1-1M18 6l1-1"/></svg></button><a class="btn s alt" href="__SAYT__/kirish">Kirish</a><a class="btn s hm" href="__SAYT__/royxatdan-otish">Roʻyxatdan oʻtish</a></div></div></header>
+<dialog id="drw" aria-label="Darslar roʻyxati"><div class="dh"><strong>Darslar roʻyxati</strong><button class="ib" type="button" id="drx" aria-label="Yopish"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><form action="__SAYT__/qidiruv" role="search"><input type="search" name="q" placeholder="Dars yoki buyruqni qidirish" aria-label="Qidirish"></form><div id="drt"><p>Yuklanmoqda…</p></div><nav class="dn" aria-label="Boʻlimlar"><a href="__SAYT__/darajalar">Darajalar</a><a href="__SAYT__/laboratoriya">Laboratoriya</a><a href="__SAYT__/testlar">Testlar</a><a href="__SAYT__/video">Video</a><a href="__SAYT__/lugat">Lugʻat</a><a href="__SAYT__/vositalar">Vositalar</a><a href="__SAYT__/ilova">Ilovani oʻrnatish</a></nav></dialog><svg width="0" height="0" class="defs" aria-hidden="true"><symbol id="port" viewBox="0 0 60 60"><circle cx="30" cy="6" r="5" class="led"/><path d="M4 15h52v31H44v6H37v6H23v-6H16v-6H4z" class="bd"/><path d="M16 17v9M20 17v9M24 17v9M28 17v9M32 17v9M36 17v9M40 17v9M44 17v9" class="pn"/></symbol></svg><main id="asosiy" class="w"><p class="bc"><a href="/sozlash.html">Qurilma sozlash</a></p><h1>SSH va administrator</h1><p class="lead">Shifrlangan masofaviy kirishni yoqadi va administrator hisobini yaratadi.</p><nav class="bt" aria-label="Brendlar"><a href="#cisco">Cisco</a><a href="#huawei">Huawei</a><a href="#mikrotik">MikroTik</a><a href="#juniper">Juniper</a><a href="#aruba">HPE Aruba</a><a href="#fortinet">Fortinet</a><a href="#h3c">H3C va HPE</a><a href="#eltex">Eltex</a><a href="#tp-link">TP-Link</a></nav><div class="note xato"><strong class="h">Ishlatishdan oldin</strong><p>Buyruqlar haqiqiy qurilmada sinalmagan. Model va versiyaga qarab port nomi yoki soʻz farq qilishi mumkin: shubha boʻlsa, qurilmada <code>?</code> bosing yoki ishlab chiqaruvchi qoʻllanmasiga qarang.</p><p>Ishlab turgan tarmoqda avval zaxira nusxa oling. <mark>Belgilangan</mark> nom, manzil va parollarni oʻzingiznikiga almashtiring.</p></div><section class="bs"><h2 id="cisco">Cisco</h2><p>IOS va IOS XE</p><div class="pre"><pre tabindex="0"><code>configure terminal
+ip domain-name ofis.local
+crypto key generate rsa modulus 2048
+ip ssh version 2
+username <mark>netadmin</mark> privilege 15 algorithm-type scrypt secret <mark>PAROLNI-ALMASHTIRING</mark>
+line vty 0 15
+ login local
+ transport input ssh
+ exec-timeout 10 0
+end</code></pre></div><p class="bi">Eski IOS algorithm-type soʻzini tanimasa, uni olib tashlang.</p><p class="bl"><a href="/sozlash/cisco.html">Cisco: hamma vazifalar</a></p></section><section class="bs"><h2 id="huawei">Huawei</h2><p>VRP 5, S va AR seriya</p><div class="pre"><pre tabindex="0"><code>system-view
+rsa local-key-pair create
+stelnet server enable
+aaa
+ local-user <mark>netadmin</mark> password irreversible-cipher <mark>PAROLNI-ALMASHTIRING</mark>
+ local-user <mark>netadmin</mark> privilege level 15
+ local-user <mark>netadmin</mark> service-type ssh
+ quit
+ssh user <mark>netadmin</mark> authentication-type password
+ssh user <mark>netadmin</mark> service-type stelnet
+user-interface vty 0 4
+ authentication-mode aaa
+ protocol inbound ssh
+return</code></pre></div><p class="bi">V200R020 va undan yangi versiyada ssh server-source -i Vlanif 99 ham kerak, aks holda SSH ulanmaydi.</p><p class="bl"><a href="/sozlash/huawei.html">Huawei: hamma vazifalar</a></p></section><section class="bs"><h2 id="mikrotik">MikroTik</h2><p>RouterOS 7</p><div class="pre"><pre tabindex="0"><code>/user add name=<mark>netadmin</mark> group=full password=<mark>PAROLNI-ALMASHTIRING</mark>
+/ip service set ssh address=<mark>192.168.99.0/24</mark>
+/ip service disable telnet,ftp,www,api,api-ssl
+/ip ssh set strong-crypto=yes</code></pre></div><p class="bi">Yangi hisob bilan kirib koʻring, shundan keyingina /user disable admin buyrugʻini bering. www yopilgach, WebFig ochilmaydi.</p><p class="bl"><a href="/sozlash/mikrotik.html">MikroTik: hamma vazifalar</a></p></section><section class="bs"><h2 id="juniper">Juniper</h2><p>Junos, EX (ELS) va SRX</p><div class="pre"><pre tabindex="0"><code>configure
+set system login user <mark>netadmin</mark> class super-user
+set system login user <mark>netadmin</mark> authentication plain-text-password
+set system services ssh root-login deny
+delete system services telnet
+commit</code></pre></div><p class="bi">Parolni qurilma alohida soʻraydi. Telnet yoqilmagan boʻlsa, delete ogohlantirish beradi, bu xato emas.</p><p class="bl"><a href="/sozlash/juniper.html">Juniper: hamma vazifalar</a></p></section><section class="bs"><h2 id="aruba">HPE Aruba</h2><p>AOS-CX</p><div class="pre"><pre tabindex="0"><code>configure terminal
+user <mark>netadmin</mark> group administrators password plaintext <mark>PAROLNI-ALMASHTIRING</mark>
+ssh server vrf default
+end</code></pre></div><p class="bl"><a href="/sozlash/aruba.html">HPE Aruba: hamma vazifalar</a></p></section><section class="bs"><h2 id="fortinet">Fortinet</h2><p>FortiOS, FortiGate</p><div class="pre"><pre tabindex="0"><code>config system admin
+    edit &quot;<mark>netadmin</mark>&quot;
+        set accprofile &quot;super_admin&quot;
+        set vdom &quot;root&quot;
+        set trusthost1 <mark>192.168.99.0</mark> <mark>255.255.255.0</mark>
+        set password <mark>PAROLNI-ALMASHTIRING</mark>
+    next
+end</code></pre></div><p class="bi">trusthost1 faqat boshqaruv tarmogʻidan kirishga ruxsat beradi. Internet portida (port1) allowaccess ichida https va ssh boʻlmasin.</p><p class="bl"><a href="/sozlash/fortinet.html">Fortinet: hamma vazifalar</a></p></section><section class="bs"><h2 id="h3c">H3C va HPE</h2><p>Comware 7</p><div class="pre"><pre tabindex="0"><code>system-view
+public-key local create rsa
+ssh server enable
+local-user <mark>netadmin</mark> class manage
+ password simple <mark>PAROLNI-ALMASHTIRING</mark>
+ service-type ssh
+ authorization-attribute user-role network-admin
+ quit
+line vty 0 63
+ authentication-mode scheme
+ protocol inbound ssh
+return</code></pre></div><p class="bl"><a href="/sozlash/h3c.html">H3C va HPE: hamma vazifalar</a></p></section><section class="bs"><h2 id="eltex">Eltex</h2><p>MES23xx va MES33xx</p><div class="pre"><pre tabindex="0"><code>configure
+username <mark>netadmin</mark> password <mark>PAROLNI-ALMASHTIRING</mark> privilege 15
+crypto key generate rsa
+ip ssh server
+ip ssh password-auth
+no ip telnet server
+end</code></pre></div><p class="bi">Telnetʼni yopishdan oldin SSH orqali kirib koʻring.</p><p class="bl"><a href="/sozlash/eltex.html">Eltex: hamma vazifalar</a></p></section><section class="bs"><h2 id="tp-link">TP-Link</h2><p>JetStream va Omada switch</p><div class="pre"><pre tabindex="0"><code>enable
+configure
+user name <mark>netadmin</mark> privilege admin secret 0 <mark>PAROLNI-ALMASHTIRING</mark>
+ip ssh server
+end</code></pre></div><p class="bl"><a href="/sozlash/tp-link.html">TP-Link: hamma vazifalar</a></p></section><p class="cta"><a class="btn" href="__SAYT__/darslar/ssh">Mavzu darsi</a><a class="btn alt" href="/sozlash/vazifa/boshqaruv.html">Oldingi: Boshqaruv IP manzili</a><a class="btn alt" href="/sozlash/vazifa/vlan.html">Keyingi: VLAN va access port</a></p></main>
+<footer class="foot"><div class="w fg"><div><strong>Tarmoq darslari</strong><p>Kompyuter tarmoqlarini oʻzbek tilida oʻrgatadigan mustaqil platforma.</p><p>Muallif: Kuchimov Muhammadi Uktam oʻgʻli</p></div><nav aria-label="Oʻrganish"><a href="__SAYT__/darslar">Darslar roʻyxati</a><a href="__SAYT__/kurslar">Barcha kurslar</a><a href="__SAYT__/laboratoriya">Laboratoriyalar</a><a href="__SAYT__/testlar">Test markazi</a><a href="__SAYT__/lugat">Lugʻat</a></nav><nav aria-label="Platforma"><a href="__SAYT__/biz-haqimizda">Biz haqimizda</a><a href="__SAYT__/ilova">Telefon va kompyuter ilovasi</a><a href="__SAYT__/narxlar">Narxlar</a><a href="__SAYT__/savollar">Savol-javob</a><a href="__SAYT__/aloqa">Aloqa</a></nav><nav aria-label="Huquqiy"><a href="__SAYT__/maxfiylik">Maxfiylik siyosati</a><a href="__SAYT__/shartlar">Foydalanish shartlari</a></nav></div><p class="w legal">Cisco, CCNA, CCNP va CCIE — Cisco Systems, Inc. kompaniyasining savdo belgilari. Platforma Cisco bilan bogʻliq emas.</p></footer>
+<script type="module" src="/static/app.js"></script></body></html>

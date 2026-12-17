@@ -1,0 +1,103 @@
+<!DOCTYPE html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Juniper: sozlash buyruqlari | Tarmoq darslari</title><meta name="description" content="Juniper (Junos, EX (ELS) va SRX) qurilmasini sozlash: VLAN, trunk, DHCP, OSPF, NAT, ACL va boshqalar."><meta name="author" content="Kuchimov Muhammadi Uktam oʻgʻli"><meta name="theme-color" content="#1E3A8A"><link rel="apple-touch-icon" href="/static/ilova-apple.png"><link rel="icon" href="/static/belgi.svg" type="image/svg+xml"><link rel="preload" href="/static/f1.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/static/app.css"></head><body>
+<a class="skip" href="#asosiy">Asosiy qismga oʻtish</a><header class="top"><div class="bar"><button class="ib" id="menu" type="button" aria-label="Darslar roʻyxati" aria-haspopup="dialog"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a class="brand" href="/index.html" aria-label="Tarmoq darslari"><img src="/static/belgi.svg" width="36" height="36" alt=""><span>Tarmoq darslari</span></a><nav id="nav" aria-label="Asosiy menyu"><a href="__SAYT__/darslar">Darslar</a><a href="__SAYT__/darajalar">Darajalar</a><a href="__SAYT__/laboratoriya">Laboratoriya</a><a href="__SAYT__/testlar">Testlar</a><a href="__SAYT__/video">Video</a><a href="__SAYT__/lugat">Lugʻat</a><a href="__SAYT__/vositalar">Vositalar</a></nav><div class="act"><a class="ib" href="__SAYT__/qidiruv" aria-label="Qidiruv"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5"/></svg></a><button class="ib" id="theme" type="button" aria-label="Yorugʻ yoki qorongʻi koʻrinish"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1 1M18 18l1 1M5 19l1-1M18 6l1-1"/></svg></button><a class="btn s alt" href="__SAYT__/kirish">Kirish</a><a class="btn s hm" href="__SAYT__/royxatdan-otish">Roʻyxatdan oʻtish</a></div></div></header>
+<dialog id="drw" aria-label="Darslar roʻyxati"><div class="dh"><strong>Darslar roʻyxati</strong><button class="ib" type="button" id="drx" aria-label="Yopish"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><form action="__SAYT__/qidiruv" role="search"><input type="search" name="q" placeholder="Dars yoki buyruqni qidirish" aria-label="Qidirish"></form><div id="drt"><p>Yuklanmoqda…</p></div><nav class="dn" aria-label="Boʻlimlar"><a href="__SAYT__/darajalar">Darajalar</a><a href="__SAYT__/laboratoriya">Laboratoriya</a><a href="__SAYT__/testlar">Testlar</a><a href="__SAYT__/video">Video</a><a href="__SAYT__/lugat">Lugʻat</a><a href="__SAYT__/vositalar">Vositalar</a><a href="__SAYT__/ilova">Ilovani oʻrnatish</a></nav></dialog><svg width="0" height="0" class="defs" aria-hidden="true"><symbol id="port" viewBox="0 0 60 60"><circle cx="30" cy="6" r="5" class="led"/><path d="M4 15h52v31H44v6H37v6H23v-6H16v-6H4z" class="bd"/><path d="M16 17v9M20 17v9M24 17v9M28 17v9M32 17v9M36 17v9M40 17v9M44 17v9" class="pn"/></symbol></svg><main id="asosiy" class="w"><p class="bc"><a href="/sozlash.html">Qurilma sozlash</a></p><h1>Juniper</h1><p class="lead">Junos, EX (ELS) va SRX. Oʻzgarishlar nomzod sozlamaga yoziladi va commit qilinmaguncha ishlamaydi.</p><nav class="bt" aria-label="Brendlar"><a href="/sozlash/cisco.html">Cisco</a><a href="/sozlash/huawei.html">Huawei</a><a href="/sozlash/mikrotik.html">MikroTik</a><a href="/sozlash/juniper.html" aria-current="page">Juniper</a><a href="/sozlash/aruba.html">HPE Aruba</a><a href="/sozlash/fortinet.html">Fortinet</a><a href="/sozlash/h3c.html">H3C va HPE</a><a href="/sozlash/eltex.html">Eltex</a><a href="/sozlash/tp-link.html">TP-Link</a></nav><dl class="bdl"><div><dt>Sozlash rejimi</dt><dd>configure</dd></div><div><dt>Koʻrish</dt><dd>show</dd></div><div><dt>Bekor qilish</dt><dd>delete</dd></div><div><dt>Saqlash</dt><dd>commit</dd></div><div><dt>Toʻliq sozlama</dt><dd>show configuration | display set</dd></div></dl><div class="note xato"><strong class="h">Ishlatishdan oldin</strong><p>Buyruqlar haqiqiy qurilmada sinalmagan. Model va versiyaga qarab port nomi yoki soʻz farq qilishi mumkin: shubha boʻlsa, qurilmada <code>?</code> bosing yoki ishlab chiqaruvchi qoʻllanmasiga qarang.</p><p>Ishlab turgan tarmoqda avval zaxira nusxa oling. <mark>Belgilangan</mark> nom, manzil va parollarni oʻzingiznikiga almashtiring.</p></div><details class="fq"><summary>Vazifalar roʻyxati</summary><ol><li><a href="#nom">Nom berish va saqlash</a></li><li><a href="#boshqaruv">Boshqaruv IP manzili</a></li><li><a href="#ssh">SSH va administrator</a></li><li><a href="#vlan">VLAN va access port</a></li><li><a href="#trunk">Trunk port</a></li><li><a href="#svi">VLANʼlar orasida marshrutlash</a></li><li><a href="#statik">Statik va default yoʻl</a></li><li><a href="#dhcp">DHCP server</a></li><li><a href="#ospf">OSPF, bitta area</a></li><li><a href="#nat">NAT, internetga chiqish</a></li><li><a href="#acl">Trafikni cheklash</a></li><li><a href="#lacp">Portlarni birlashtirish, LACP</a></li><li><a href="#stp">Spanning Tree himoyasi</a></li><li><a href="#snooping">DHCP Snooping</a></li><li><a href="#monitoring">Vaqt, jurnal va kuzatuv</a></li><li><a href="#tekshir">Tekshirish buyruqlari</a></li><li><a href="#zaxira">Zaxira nusxa va zavod holati</a></li></ol></details><section class="bs"><h2 id="nom">Nom berish va saqlash</h2><p>Qurilmaga nom beradi va sozlamani qayta yuklanganda ham qoladigan qiladi.</p><div class="pre"><pre tabindex="0"><code>configure
+set system host-name <mark>OFIS-SW1</mark>
+commit</code></pre></div><p class="bi">Yangi qurilmada avval set system root-authentication plain-text-password bilan root paroli qoʻyiladi, busiz commit boʻlmaydi.</p><p class="bl"><a href="/sozlash/vazifa/nom.html">Boshqa brendlarda</a> <a href="__SAYT__/darslar/ssh">Mavzu darsi</a></p></section><section class="bs"><h2 id="boshqaruv">Boshqaruv IP manzili</h2><p>VLAN 99 da 192.168.99.2 manzilini beradi, shu orqali qurilmaga masofadan kirasiz.</p><div class="pre"><pre tabindex="0"><code>configure
+set vlans <mark>BOSHQARUV</mark> vlan-id 99
+set vlans <mark>BOSHQARUV</mark> l3-interface irb.99
+set interfaces irb unit 99 family inet address <mark>192.168.99.2/24</mark>
+set routing-options static route <mark>0.0.0.0/0</mark> next-hop <mark>192.168.99.1</mark>
+commit confirmed 5
+commit</code></pre></div><p class="bi">commit confirmed 5: besh daqiqada ikkinchi commit berilmasa, eski sozlama oʻzi qaytadi.</p><p class="bl"><a href="/sozlash/vazifa/boshqaruv.html">Boshqa brendlarda</a> <a href="__SAYT__/darslar/ipv4">Mavzu darsi</a></p></section><section class="bs"><h2 id="ssh">SSH va administrator</h2><p>Shifrlangan masofaviy kirishni yoqadi va administrator hisobini yaratadi.</p><div class="pre"><pre tabindex="0"><code>configure
+set system login user <mark>netadmin</mark> class super-user
+set system login user <mark>netadmin</mark> authentication plain-text-password
+set system services ssh root-login deny
+delete system services telnet
+commit</code></pre></div><p class="bi">Parolni qurilma alohida soʻraydi. Telnet yoqilmagan boʻlsa, delete ogohlantirish beradi, bu xato emas.</p><p class="bl"><a href="/sozlash/vazifa/ssh.html">Boshqa brendlarda</a> <a href="__SAYT__/darslar/ssh">Mavzu darsi</a></p></section><section class="bs"><h2 id="vlan">VLAN va access port</h2><p>VLAN 10 ni yaratadi va 5-portni xodim kompyuteri uchun shu VLANʼga qoʻyadi.</p><div class="pre"><pre tabindex="0"><code>configure
+set vlans <mark>XODIMLAR</mark> vlan-id 10
+set interfaces ge-0/0/5 unit 0 family ethernet-switching interface-mode access
+set interfaces ge-0/0/5 unit 0 family ethernet-switching vlan members <mark>XODIMLAR</mark>
+commit</code></pre></div><p class="bi">Juniperʼda portlar 0 dan sanaladi: ge-0/0/5 oltinchi port. Eski, ELS boʻlmagan modelda interface-mode oʻrnida port-mode yoziladi.</p><p class="bl"><a href="/sozlash/vazifa/vlan.html">Boshqa brendlarda</a> <a href="__SAYT__/darslar/vlan-trunk">Mavzu darsi</a></p></section><section class="bs"><h2 id="trunk">Trunk port</h2><p>Boshqa switch yoki routerʼga ketadigan portdan VLAN 10, 20 va 99 ni belgi (tag) bilan oʻtkazadi.</p><div class="pre"><pre tabindex="0"><code>configure
+set vlans <mark>MEHMONLAR</mark> vlan-id 20
+set interfaces ge-0/0/23 unit 0 family ethernet-switching interface-mode trunk
+set interfaces ge-0/0/23 unit 0 family ethernet-switching vlan members [ <mark>XODIMLAR</mark> <mark>MEHMONLAR</mark> <mark>BOSHQARUV</mark> ]
+commit</code></pre></div><p class="bl"><a href="/sozlash/vazifa/trunk.html">Boshqa brendlarda</a> <a href="__SAYT__/darslar/vlan-trunk">Mavzu darsi</a></p></section><section class="bs"><h2 id="svi">VLANʼlar orasida marshrutlash</h2><p>Har VLAN uchun gateway manzilini beradi, VLAN 10 va 20 bir-birini koʻradigan boʻladi.</p><div class="pre"><pre tabindex="0"><code>configure
+set vlans <mark>XODIMLAR</mark> l3-interface irb.10
+set vlans <mark>MEHMONLAR</mark> l3-interface irb.20
+set interfaces irb unit 10 family inet address <mark>192.168.10.1/24</mark>
+set interfaces irb unit 20 family inet address <mark>192.168.20.1/24</mark>
+commit</code></pre></div><p class="bl"><a href="/sozlash/vazifa/svi.html">Boshqa brendlarda</a> <a href="__SAYT__/darslar/inter-vlan">Mavzu darsi</a></p></section><section class="bs"><h2 id="statik">Statik va default yoʻl</h2><p>10.50.0.0/16 tarmogʻiga aniq yoʻl, qolgan hamma trafik uchun esa default yoʻl yozadi.</p><div class="pre"><pre tabindex="0"><code>configure
+set routing-options static route <mark>10.50.0.0/16</mark> next-hop <mark>192.168.99.5</mark>
+set routing-options static route <mark>0.0.0.0/0</mark> next-hop <mark>192.168.99.1</mark>
+commit</code></pre></div><p class="bl"><a href="/sozlash/vazifa/statik.html">Boshqa brendlarda</a> <a href="__SAYT__/darslar/routing-asoslari">Mavzu darsi</a></p></section><section class="bs"><h2 id="dhcp">DHCP server</h2><p>VLAN 10 dagi qurilmalarga 192.168.10.100 dan 192.168.10.200 gacha manzil tarqatadi.</p><div class="pre"><pre tabindex="0"><code>configure
+set system services dhcp-local-server group OFIS interface irb.10
+set access address-assignment pool <mark>XODIMLAR</mark> family inet network <mark>192.168.10.0/24</mark>
+set access address-assignment pool <mark>XODIMLAR</mark> family inet range ASOSIY low <mark>192.168.10.100</mark>
+set access address-assignment pool <mark>XODIMLAR</mark> family inet range ASOSIY high <mark>192.168.10.200</mark>
+set access address-assignment pool <mark>XODIMLAR</mark> family inet dhcp-attributes router <mark>192.168.10.1</mark>
+set access address-assignment pool <mark>XODIMLAR</mark> family inet dhcp-attributes name-server <mark>8.8.8.8</mark>
+set access address-assignment pool <mark>XODIMLAR</mark> family inet dhcp-attributes maximum-lease-time 86400
+commit</code></pre></div><p class="bl"><a href="/sozlash/vazifa/dhcp.html">Boshqa brendlarda</a> <a href="__SAYT__/darslar/dhcp-dns">Mavzu darsi</a></p></section><section class="bs"><h2 id="ospf">OSPF, bitta area</h2><p>VLAN 99 da qoʻshni qidiradi va VLAN 10 tarmogʻini eʼlon qiladi.</p><div class="pre"><pre tabindex="0"><code>configure
+set routing-options router-id <mark>1.1.1.1</mark>
+set protocols ospf area <mark>0.0.0.0</mark> interface irb.99
+set protocols ospf area <mark>0.0.0.0</mark> interface irb.10 passive
+commit</code></pre></div><p class="bl"><a href="/sozlash/vazifa/ospf.html">Boshqa brendlarda</a> <a href="__SAYT__/darslar/ospf">Mavzu darsi</a></p></section><section class="bs"><h2 id="nat">NAT, internetga chiqish</h2><p>VLAN 10 ni provayder bergan 203.0.113.2 manzili ortidan internetga chiqaradi.</p><div class="pre"><pre tabindex="0"><code>configure
+set interfaces ge-0/0/0 unit 0 family inet address <mark>203.0.113.2/30</mark>
+set security zones security-zone untrust interfaces ge-0/0/0.0
+set security nat source rule-set INTERNET from zone trust
+set security nat source rule-set INTERNET to zone untrust
+set security nat source rule-set INTERNET rule CHIQISH match source-address <mark>192.168.10.0/24</mark>
+set security nat source rule-set INTERNET rule CHIQISH then source-nat interface
+set security policies from-zone trust to-zone untrust policy CHIQISH match source-address any
+set security policies from-zone trust to-zone untrust policy CHIQISH match destination-address any
+set security policies from-zone trust to-zone untrust policy CHIQISH match application any
+set security policies from-zone trust to-zone untrust policy CHIQISH then permit
+set routing-options static route <mark>0.0.0.0/0</mark> next-hop <mark>203.0.113.1</mark>
+commit</code></pre></div><p class="bi">Bu SRX firewall uchun. Ichki interfeys trust zonasida boʻlishi kerak. EX switch NAT qilmaydi.</p><p class="bl"><a href="/sozlash/vazifa/nat.html">Boshqa brendlarda</a> <a href="__SAYT__/darslar/nat">Mavzu darsi</a></p></section><section class="bs"><h2 id="acl">Trafikni cheklash</h2><p>Mehmonlar (VLAN 20) xodimlar tarmogʻiga (VLAN 10) kira olmaydi, qolgan trafik oʻtadi.</p><div class="pre"><pre tabindex="0"><code>configure
+set firewall family inet filter <mark>MEHMON</mark> term TOSIQ from source-address <mark>192.168.20.0/24</mark>
+set firewall family inet filter <mark>MEHMON</mark> term TOSIQ from destination-address <mark>192.168.10.0/24</mark>
+set firewall family inet filter <mark>MEHMON</mark> term TOSIQ then discard
+set firewall family inet filter <mark>MEHMON</mark> term QOLGANI then accept
+set interfaces irb unit 20 family inet filter input <mark>MEHMON</mark>
+commit</code></pre></div><p class="bl"><a href="/sozlash/vazifa/acl.html">Boshqa brendlarda</a> <a href="__SAYT__/darslar/acl">Mavzu darsi</a></p></section><section class="bs"><h2 id="lacp">Portlarni birlashtirish, LACP</h2><p>Ikkita kabelni bitta kanalga birlashtiradi: tezlik oshadi, biri uzilsa ikkinchisi ishlaydi.</p><div class="pre"><pre tabindex="0"><code>configure
+delete interfaces ge-0/0/20 unit 0
+delete interfaces ge-0/0/21 unit 0
+set chassis aggregated-devices ethernet device-count 1
+set interfaces ge-0/0/20 ether-options 802.3ad ae0
+set interfaces ge-0/0/21 ether-options 802.3ad ae0
+set interfaces ae0 aggregated-ether-options lacp active
+set interfaces ae0 unit 0 family ethernet-switching interface-mode trunk
+set interfaces ae0 unit 0 family ethernet-switching vlan members [ <mark>XODIMLAR</mark> <mark>MEHMONLAR</mark> <mark>BOSHQARUV</mark> ]
+commit</code></pre></div><p class="bl"><a href="/sozlash/vazifa/lacp.html">Boshqa brendlarda</a> <a href="__SAYT__/darslar/stp">Mavzu darsi</a></p></section><section class="bs"><h2 id="stp">Spanning Tree himoyasi</h2><p>Switchʼni root qiladi, 5-portni tez ochadi va unga begona switch ulansa portni yopadi.</p><div class="pre"><pre tabindex="0"><code>configure
+set protocols rstp bridge-priority 4k
+set protocols rstp interface ge-0/0/5 edge
+set protocols rstp bpdu-block-on-edge
+commit</code></pre></div><p class="bl"><a href="/sozlash/vazifa/stp.html">Boshqa brendlarda</a> <a href="__SAYT__/darslar/stp">Mavzu darsi</a></p></section><section class="bs"><h2 id="snooping">DHCP Snooping</h2><p>VLAN 10 da begona DHCP serverni toʻsadi. Faqat yuqoriga ketadigan port ishonchli.</p><div class="pre"><pre tabindex="0"><code>configure
+set vlans <mark>XODIMLAR</mark> forwarding-options dhcp-security
+commit</code></pre></div><p class="bi">ELS switchʼlarda trunk portlar oʻzi ishonchli, access portlar ishonchsiz hisoblanadi.</p><p class="bl"><a href="/sozlash/vazifa/snooping.html">Boshqa brendlarda</a> <a href="__SAYT__/darslar/l2-xavfsizlik">Mavzu darsi</a></p></section><section class="bs"><h2 id="monitoring">Vaqt, jurnal va kuzatuv</h2><p>NTP, syslog va SNMPv3 ni 192.168.99.10 serveriga ulaydi.</p><div class="pre"><pre tabindex="0"><code>configure
+set system time-zone Asia/Tashkent
+set system ntp server <mark>192.168.99.10</mark>
+set system syslog host <mark>192.168.99.10</mark> any notice
+set snmp v3 usm local-engine user <mark>kuzatuvchi</mark> authentication-sha authentication-password <mark>PAROLNI-ALMASHTIRING</mark>
+set snmp v3 usm local-engine user <mark>kuzatuvchi</mark> privacy-aes128 privacy-password <mark>KALITNI-ALMASHTIRING</mark>
+set snmp v3 vacm security-to-group security-model usm security-name <mark>kuzatuvchi</mark> group MONITOR
+set snmp v3 vacm access group MONITOR default-context-prefix security-model usm security-level privacy read-view HAMMASI
+set snmp view HAMMASI oid .1 include
+commit</code></pre></div><p class="bl"><a href="/sozlash/vazifa/monitoring.html">Boshqa brendlarda</a> <a href="__SAYT__/darslar/monitoring">Mavzu darsi</a></p></section><section class="bs"><h2 id="tekshir">Tekshirish buyruqlari</h2><p>Sozlama ishlayotganini koʻrsatadigan asosiy buyruqlar.</p><div class="pre"><pre tabindex="0"><code>show version
+show interfaces terse
+show vlans
+show ethernet-switching table
+show route
+show ospf neighbor
+show lacp interfaces
+show spanning-tree interface
+show lldp neighbors
+show log messages | last 30</code></pre></div><p class="bl"><a href="/sozlash/vazifa/tekshir.html">Boshqa brendlarda</a> <a href="__SAYT__/darslar/troubleshooting">Mavzu darsi</a></p></section><section class="bs"><h2 id="zaxira">Zaxira nusxa va zavod holati</h2><p>Sozlamani TFTP serverga nusxalaydi. Oxirgi buyruqlar esa hamma sozlamani oʻchiradi.</p><div class="pre"><pre tabindex="0"><code>show configuration | display set
+configure
+save tftp://<mark>192.168.99.10</mark>/<mark>OFIS-SW1</mark>.conf
+rollback 1
+commit
+exit
+request system zeroize</code></pre></div><p class="bi">rollback 1 oldingi sozlamani qaytaradi. request system zeroize hamma narsani oʻchiradi va qayta yuklaydi.</p><p class="bl"><a href="/sozlash/vazifa/zaxira.html">Boshqa brendlarda</a> <a href="__SAYT__/darslar/troubleshooting">Mavzu darsi</a></p></section><h2 id="namuna">Namuna tarmoq</h2><p>Hamma brendda bitta ofis sozlanadi, shuning uchun buyruqlarni solishtirish oson. Xodim kompyuteri 5-portda, yuqoriga ketadigan trunk 24-portda.</p><div class="tw"><table class="bn"><thead><tr><th>Tarmoq</th><th>Nomi</th><th>Manzil</th><th>Gateway</th></tr></thead><tbody><tr><td>VLAN 10</td><td>XODIMLAR</td><td>192.168.10.0/24</td><td>192.168.10.1</td></tr><tr><td>VLAN 20</td><td>MEHMONLAR</td><td>192.168.20.0/24</td><td>192.168.20.1</td></tr><tr><td>VLAN 99</td><td>BOSHQARUV</td><td>192.168.99.0/24</td><td>192.168.99.1</td></tr><tr><td>Internet</td><td>Provayder</td><td>203.0.113.0/30</td><td>203.0.113.1</td></tr></tbody></table></div></main>
+<footer class="foot"><div class="w fg"><div><strong>Tarmoq darslari</strong><p>Kompyuter tarmoqlarini oʻzbek tilida oʻrgatadigan mustaqil platforma.</p><p>Muallif: Kuchimov Muhammadi Uktam oʻgʻli</p></div><nav aria-label="Oʻrganish"><a href="__SAYT__/darslar">Darslar roʻyxati</a><a href="__SAYT__/kurslar">Barcha kurslar</a><a href="__SAYT__/laboratoriya">Laboratoriyalar</a><a href="__SAYT__/testlar">Test markazi</a><a href="__SAYT__/lugat">Lugʻat</a></nav><nav aria-label="Platforma"><a href="__SAYT__/biz-haqimizda">Biz haqimizda</a><a href="__SAYT__/ilova">Telefon va kompyuter ilovasi</a><a href="__SAYT__/narxlar">Narxlar</a><a href="__SAYT__/savollar">Savol-javob</a><a href="__SAYT__/aloqa">Aloqa</a></nav><nav aria-label="Huquqiy"><a href="__SAYT__/maxfiylik">Maxfiylik siyosati</a><a href="__SAYT__/shartlar">Foydalanish shartlari</a></nav></div><p class="w legal">Cisco, CCNA, CCNP va CCIE — Cisco Systems, Inc. kompaniyasining savdo belgilari. Platforma Cisco bilan bogʻliq emas.</p></footer>
+<script type="module" src="/static/app.js"></script></body></html>

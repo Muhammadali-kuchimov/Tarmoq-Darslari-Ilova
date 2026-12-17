@@ -1,0 +1,75 @@
+name: Ilovani yig'ish
+on:
+  workflow_dispatch:
+    inputs:
+      sayt:
+        description: "Sayt manzili, masalan https://darslar.example.uz (bo'sh bo'lsa, faqat oflayn qism)"
+        required: false
+      dokon:
+        description: "Google Play yoki App Store uchunmi"
+        type: boolean
+        default: false
+      ios:
+        description: "iOS ham yig'ilsinmi (Mac daqiqalari ko'proq sarflanadi)"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+env:
+  SAYT: ${{ inputs.sayt }}
+  DOKON: ${{ inputs.dokon }}
+  VERSIYA_RAQAMI: ${{ github.run_number }}
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - run: npm ci
+      - run: node tayyorla.mjs && npx cap sync android
+      - name: Imzo kalitini tayyorlash
+        env:
+          KALIT: ${{ secrets.KALIT_BASE64 }}
+        run: |
+          if [ -n "$KALIT" ]; then
+            echo "$KALIT" | base64 -d > "$RUNNER_TEMP/kalit.jks"
+            echo "KALIT_FAYLI=$RUNNER_TEMP/kalit.jks" >> "$GITHUB_ENV"
+          fi
+      - name: Yig'ish
+        working-directory: android
+        env:
+          KALIT_PAROLI: ${{ secrets.KALIT_PAROLI }}
+          KALIT_NOMI: ${{ secrets.KALIT_NOMI }}
+        run: |
+          chmod +x gradlew
+          mkdir -p ../natija
+          if [ -n "$KALIT_FAYLI" ]; then
+            ./gradlew assembleRelease bundleRelease
+            cp app/build/outputs/apk/release/app-release.apk ../natija/Tarmoq-darslari.apk
+            cp app/build/outputs/bundle/release/app-release.aab ../natija/Tarmoq-darslari.aab
+          else
+            ./gradlew assembleDebug
+            cp app/build/outputs/apk/debug/app-debug.apk ../natija/Tarmoq-darslari-sinov.apk
+          fi
+      - uses: actions/upload-artifact@v4
+        with: { name: android, path: natija }
+  ios:
+    if: inputs.ios
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm ci
+      - run: node tayyorla.mjs && npx cap sync ios
+      - name: Yig'ish (imzosiz)
+        run: |
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath qurish CODE_SIGNING_ALLOWED=NO CURRENT_PROJECT_VERSION=$VERSIYA_RAQAMI build
+          mkdir -p natija Payload
+          cp -R qurish/Build/Products/Release-iphoneos/App.app Payload/
+          zip -qr natija/Tarmoq-darslari-imzosiz.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with: { name: ios, path: natija }

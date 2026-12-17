@@ -1,0 +1,22 @@
+{
+  "appId": "uz.tarmoqdarslari.app",
+  "appName": "Tarmoq darslari",
+  "webDir": "www",
+  "appendUserAgent": "TarmoqIlova/1",
+  "server": {
+    "errorPath": "xato.html"
+  },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "css",
+      "initialViewportFitValueHint": "cover"
+    }
+  },
+  "android": {
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false
+  },
+  "ios": {
+    "contentInset": "never"
+  }
+}
